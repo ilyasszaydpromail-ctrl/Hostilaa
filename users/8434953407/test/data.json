@@ -1,0 +1,43 @@
+{
+  "matches": [
+    {
+      "day": "today",
+      "league": "اسم البطولة",
+      "home": "الفريق الأول",
+      "away": "الفريق الثاني",
+      "time": "19:00",
+      "homeLogo": "",
+      "awayLogo": "",
+      "url": ""
+    }
+  ],
+  "news": [
+    {
+      "title": "عنوان الخبر يظهر هنا",
+      "time": "منذ ساعة",
+      "image": "",
+      "url": ""
+    }
+  ],
+  "movies": [
+    {
+      "title": "فيلم 1",
+      "image": "",
+      "url": ""
+    }
+  ],
+  "series": [
+    {
+      "title": "مسلسل 1",
+      "image": "",
+      "url": ""
+    }
+  ],
+  "channels": [
+    {
+      "title": "قناة 1",
+      "image": "",
+      "url": ""
+    }
+  ]
+}
