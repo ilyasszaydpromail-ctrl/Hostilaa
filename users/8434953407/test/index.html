@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101f39" />
+  <title>التسجيل في حصص الدعم | الفيزياء والكيمياء</title>
+  <style>
+    :root { --navy:#101f39; --blue:#1769d2; --cyan:#42c7e8; --ink:#17243a; --muted:#68778d; --line:#e4eaf2; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink);
+      background:linear-gradient(145deg,#edf4ff,#f8fbff 55%,#eaf8fb); padding:28px 14px; }
+    .wrap { width:min(100%,560px); margin:auto; }
+    .hero { background:linear-gradient(135deg,#101f39,#173e70); color:white; border-radius:22px; padding:27px 24px;
+      box-shadow:0 16px 38px #132b4b25; position:relative; overflow:hidden; }
+    .hero:after { content:""; position:absolute; width:190px;height:190px;border:1px solid #ffffff22;border-radius:50%;
+      left:-65px;top:-85px; box-shadow:0 0 0 24px #ffffff09,0 0 0 48px #ffffff07; }
+    .tag { display:inline-block; background:#1e9d7650;color:#b8f5df;border:1px solid #67d5ae66;
+      padding:6px 11px;border-radius:30px;font-size:12px;margin-bottom:15px; }
+    h1 { font-size:26px; line-height:1.5; margin:0 0 7px; position:relative;z-index:1; }
+    .hero p { margin:0;color:#d4e2f5;line-height:1.9;font-size:14px;position:relative;z-index:1; }
+    .meta { display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;position:relative;z-index:1; }
+    .meta span { background:#ffffff12;border:1px solid #ffffff20;padding:8px 11px;border-radius:10px;font-size:12px; }
+    .card { background:#fff;border:1px solid #e8eef6;border-radius:20px;padding:24px;margin-top:17px;
+      box-shadow:0 12px 30px #19385a0b; }
+    h2 { font-size:19px;margin:0 0 5px; }
+    .sub { color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 21px; }
+    label { display:block;font-size:13px;font-weight:bold;margin:0 0 8px; }
+    .field { margin-bottom:17px; }
+    input,select,textarea { width:100%;border:1px solid #dce4ef;border-radius:11px;padding:13px 14px;
+      font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none;transition:.2s; }
+    input:focus,select:focus,textarea:focus { border-color:#4c91e9;box-shadow:0 0 0 3px #1769d216; }
+    textarea { resize:vertical;min-height:92px;line-height:1.7; }
+    .hint { font-size:11px;color:#8290a3;margin-top:6px; }
+    button { width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#1769d2,#168dbb);
+      color:white;font:inherit;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 18px #1769d22c; }
+    button:disabled { opacity:.6;cursor:not-allowed; }
+    .notice { display:none;padding:13px 14px;border-radius:11px;margin-top:15px;font-size:13px;line-height:1.8; }
+    .notice.ok { display:block;background:#eaf8f1;color:#176342;border:1px solid #c9ead9; }
+    .notice.err { display:block;background:#fff0f0;color:#a52d2d;border:1px solid #f3d0d0; }
+    .footer { text-align:center;color:#8290a3;font-size:11px;margin:18px 0 4px;line-height:1.8; }
+    .required { color:#d34a4a; }
+    .hp { position:absolute;right:-9999px;opacity:0; }
+    @media(max-width:420px){body{padding:16px 11px}.hero{padding:23px 19px}h1{font-size:23px}.card{padding:20px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="tag">● التسجيل مفتوح</span>
+      <h1>حصص الدعم الإضافية<br>في الفيزياء والكيمياء</h1>
+      <p>استمارة إحصاء التلاميذ الراغبين في الاستفادة من حصص الدعم، وذلك من أجل تنظيم المشاركين وبرمجة الحصص بتنسيق مع الأستاذ.</p>
+      <div class="meta">
+        <span>🗓 لقاء التنسيق: السبت</span>
+        <span>🕕 الساعة: 18:00</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>استمارة التسجيل</h2>
+      <p class="sub">يرجى إدخال المعلومات بدقة. التسجيل الحالي يهدف إلى إحصاء المهتمين ولا يُعدّ تأكيداً نهائياً للالتزام بالحضور.</p>
+
+      <form id="registrationForm">
+        <div class="field">
+          <label for="fullName">الاسم الكامل <span class="required">*</span></label>
+          <input id="fullName" name="fullName" type="text" maxlength="100" autocomplete="name" placeholder="اكتب اسمك الكامل" required />
+        </div>
+        <div class="field">
+          <label for="className">القسم <span class="required">*</span></label>
+          <input id="className" name="className" type="text" maxlength="60" placeholder="مثال: 2 باك علوم فيزيائية - القسم ..." required />
+          <div class="hint">اكتب اسم القسم أو رقمه كما هو معتمد في مؤسستك.</div>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الهاتف <span class="required">*</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="مثال: 06XXXXXXXX" required />
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظات (اختياري)</label>
+          <textarea id="notes" name="notes" maxlength="500" placeholder="أي ملاحظة أو استفسار تريد إضافته..."></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">اترك هذا الحقل فارغاً</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <button id="submitBtn" type="submit">تأكيد التسجيل</button>
+        <div id="message" class="notice" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <p class="footer">تُستخدم المعلومات لتنظيم حصص الدعم والتواصل بشأنها فقط.<br>يرجى عدم مشاركة رابط لوحة البيانات أو جدول التسجيل مع الآخرين.</p>
+  </main>
+
+  <script>
+    // ضع رابط Google Apps Script المنشور هنا بعد إعداده.
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const form = document.getElementById("registrationForm");
+    const button = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "notice " + type;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      if (SCRIPT_URL.includes("PASTE_YOUR")) {
+        showMessage("الموقع لم يُربط بعد بجدول Google Sheets. أكمل خطوات الربط في ملف التعليمات أولاً.", "err");
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.source = "Physics Support Registration";
+
+      button.disabled = true;
+      button.textContent = "جارٍ إرسال التسجيل...";
+      message.className = "notice";
+      message.textContent = "";
+
+      try {
+        // Apps Script يعيد استجابة بسيطة؛ no-cors يمنع قراءة الرد من المتصفح.
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: new URLSearchParams(data).toString()
+        });
+        showMessage("تم إرسال طلب التسجيل. إذا لم تظهر مشكلة في الاتصال، فقد تم استلامه؛ يرجى التأكد من عدم إعادة التسجيل.", "ok");
+        form.reset();
+      } catch (error) {
+        showMessage("تعذر إرسال التسجيل. تحقق من اتصال الإنترنت ثم حاول مرة أخرى.", "err");
+      } finally {
+        button.disabled = false;
+        button.textContent = "تأكيد التسجيل";
+      }
+    });
+  </script>
+</body>
+</html>
